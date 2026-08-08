@@ -1,0 +1,61 @@
+.movies-page-container {
+  padding: 24px 32px;
+  background-color: #0f172a;
+  min-height: 100vh;
+}
+
+.page-heading {
+  color: #f3f4f6;
+  margin-bottom: 20px;
+}
+
+.movies-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.loader-container,
+.failure-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.loader-container p,
+.failure-container p,
+.no-movies-text {
+  color: #f3f4f6;
+  font-size: 18px;
+}
+
+.pagination-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.pagination-button {
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: none;
+  background-color: #f59e0b;
+  color: #111827;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pagination-button:disabled {
+  background-color: #4b5563;
+  cursor: not-allowed;
+}
+
+.page-number {
+  color: #f3f4f6;
+}
