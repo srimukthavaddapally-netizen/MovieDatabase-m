@@ -29,11 +29,6 @@ const Navbar = () => {
       </Link>
       <ul className="navbar-links">
         <li>
-          <Link to="/" className="navbar-link">
-            Popular
-          </Link>
-        </li>
-        <li>
           <Link to="/top-rated" className="navbar-link">
             Top Rated
           </Link>
@@ -46,7 +41,7 @@ const Navbar = () => {
       </ul>
       <div className="search-container">
         <input
-          type="search"
+          type="text"
           className="search-input"
           placeholder="Search movies..."
           value={searchInput}

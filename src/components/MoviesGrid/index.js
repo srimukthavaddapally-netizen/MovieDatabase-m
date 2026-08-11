@@ -10,12 +10,13 @@ const apiStatusConstants = {
 }
 
 const MoviesGrid = ({apiUrl, heading}) => {
-  const [moviesData, setMoviesData] = useState({
-    movies: [],
-    totalPages: 1,
-  })
+  const [movies, setMovies] = useState([])
   const [page, setPage] = useState(1)
   const [apiStatus, setApiStatus] = useState(apiStatusConstants.initial)
+
+  useEffect(() => {
+    setPage(1)
+  }, [apiUrl])
 
   const getMovies = useCallback(async () => {
     setApiStatus(apiStatusConstants.inProgress)
@@ -23,16 +24,13 @@ const MoviesGrid = ({apiUrl, heading}) => {
       const response = await fetch(`${apiUrl}&page=${page}`)
       if (response.ok) {
         const data = await response.json()
-        const formattedMovies = data.results.map(movie => ({
+        const formattedMovies = (data.results || []).map(movie => ({
           id: movie.id,
           title: movie.title,
           posterPath: movie.poster_path,
           voteAverage: movie.vote_average,
         }))
-        setMoviesData({
-          movies: formattedMovies,
-          totalPages: data.total_pages,
-        })
+        setMovies(formattedMovies)
         setApiStatus(apiStatusConstants.success)
       } else {
         setApiStatus(apiStatusConstants.failure)
@@ -46,20 +44,12 @@ const MoviesGrid = ({apiUrl, heading}) => {
     getMovies()
   }, [getMovies])
 
-  useEffect(() => {
-    setPage(1)
-  }, [apiUrl])
-
   const onPreviousPage = () => {
-    if (page > 1) {
-      setPage(prevPage => prevPage - 1)
-    }
+    setPage(prevPage => (prevPage > 1 ? prevPage - 1 : prevPage))
   }
 
   const onNextPage = () => {
-    if (page < moviesData.totalPages) {
-      setPage(prevPage => prevPage + 1)
-    }
+    setPage(prevPage => prevPage + 1)
   }
 
   const renderLoading = () => (
@@ -76,11 +66,11 @@ const MoviesGrid = ({apiUrl, heading}) => {
 
   const renderSuccess = () => (
     <>
-      {moviesData.movies.length === 0 ? (
+      {movies.length === 0 ? (
         <p className="no-movies-text">No movies found.</p>
       ) : (
         <ul className="movies-grid">
-          {moviesData.movies.map(movie => (
+          {movies.map(movie => (
             <MovieCard movieDetails={movie} key={movie.id} />
           ))}
         </ul>
@@ -91,17 +81,16 @@ const MoviesGrid = ({apiUrl, heading}) => {
           onClick={onPreviousPage}
           disabled={page === 1}
           className="pagination-button"
+          testid="prevButton"
         >
-          Previous
+          Prev
         </button>
-        <p className="page-number">
-          Page {page} of {moviesData.totalPages}
-        </p>
+        <p className="page-number">{page}</p>
         <button
           type="button"
           onClick={onNextPage}
-          disabled={page === moviesData.totalPages}
           className="pagination-button"
+          testid="nextButton"
         >
           Next
         </button>

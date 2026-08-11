@@ -3,8 +3,8 @@ import Navbar from './components/Navbar'
 import PopularMovies from './components/PopularMovies'
 import TopRatedMovies from './components/TopRatedMovies'
 import UpcomingMovies from './components/UpcomingMovies'
-import MovieDetails from './components/MovieDetails'
 import SearchedMovies from './components/SearchedMovies'
+import MovieDetails from './components/MovieDetails'
 import './App.css'
 
 const App = () => (
@@ -14,8 +14,8 @@ const App = () => (
       <Route exact path="/" component={PopularMovies} />
       <Route exact path="/top-rated" component={TopRatedMovies} />
       <Route exact path="/upcoming" component={UpcomingMovies} />
-      <Route exact path="/movies/:id" component={MovieDetails} />
       <Route exact path="/search/:query" component={SearchedMovies} />
+      <Route exact path="/movies/:id" component={MovieDetails} />
     </Switch>
   </>
 )
